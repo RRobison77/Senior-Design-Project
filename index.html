@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ryan Robison — Mechanical Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Familjen+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#f0ece4;--ink:#18140e;--rust:#bf4a18;--steel:#4f5568;
+      --light:#e4ddd2;--border:#c5bbb0;--card:#faf7f2;
+      --mono:'DM Mono',monospace;--sans:'Familjen Grotesk',sans-serif;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+    body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:999}
+    body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(24,20,14,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(24,20,14,.04) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem;background:rgba(240,236,228,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+    .nav-logo{font-family:var(--mono);font-size:.75rem;color:var(--rust);letter-spacing:.18em;text-transform:uppercase}
+    .nav-links{display:flex;gap:2.25rem;list-style:none}
+    .nav-links a{font-family:var(--mono);font-size:.72rem;color:var(--steel);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+    .nav-links a:hover{color:var(--rust)}
+
+    /* HERO */
+    .hero{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:4rem;padding:0 3rem;padding-top:80px;max-width:1200px;margin:0 auto}
+    .hero-tag{font-family:var(--mono);font-size:.7rem;color:var(--rust);letter-spacing:.2em;text-transform:uppercase;margin-bottom:1.4rem;display:flex;align-items:center;gap:.75rem;opacity:0;animation:fadeUp .6s ease forwards .1s}
+    .hero-tag::before{content:'';display:inline-block;width:36px;height:1px;background:var(--rust)}
+    .hero h1{font-size:clamp(3rem,5.5vw,5.2rem);font-weight:800;line-height:1;letter-spacing:-.03em;margin-bottom:1.4rem;opacity:0;animation:fadeUp .6s ease forwards .2s}
+    .hero h1 em{font-style:normal;color:var(--rust)}
+    .hero-desc{font-size:1rem;color:var(--steel);max-width:460px;margin-bottom:2.25rem;line-height:1.75;opacity:0;animation:fadeUp .6s ease forwards .35s}
+    .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .6s ease forwards .5s}
+    .btn{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;padding:.85rem 1.65rem;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s}
+    .btn:hover{background:var(--ink);color:var(--bg)}
+    .btn-fill{background:var(--rust);border-color:var(--rust);color:#fff}
+    .btn-fill:hover{background:#9e3a10;border-color:#9e3a10;color:#fff}
+
+    /* SPEC CARD */
+    .hero-right{opacity:0;animation:fadeIn 1s ease forwards .6s}
+    .spec-card{background:var(--card);border:1px solid var(--border);padding:1.75rem;position:relative}
+    .spec-card::before{content:'SPEC SHEET / FUMO-002';position:absolute;top:-.6rem;left:1.25rem;font-family:var(--mono);font-size:.62rem;color:var(--rust);background:var(--bg);padding:0 .5rem;letter-spacing:.1em}
+    .spec-row{display:flex;justify-content:space-between;align-items:baseline;padding:.55rem 0;border-bottom:1px solid var(--light);font-size:.88rem}
+    .spec-row:last-child{border-bottom:none}
+    .spec-label{font-family:var(--mono);font-size:.67rem;color:var(--steel);letter-spacing:.05em;text-transform:uppercase}
+    .spec-value{font-weight:600}
+    .spec-value.hi{color:var(--rust)}
+    .status-dot{display:inline-block;width:7px;height:7px;background:#22c55e;border-radius:50%;margin-right:.4rem;animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+    .metrics-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:1.5rem}
+    .metric{background:var(--card);padding:1rem .75rem;text-align:center}
+    .metric-val{display:block;font-size:1.4rem;font-weight:800;color:var(--rust);letter-spacing:-.02em;line-height:1}
+    .metric-lbl{display:block;font-family:var(--mono);font-size:.6rem;color:var(--steel);text-transform:uppercase;letter-spacing:.08em;margin-top:.3rem}
+
+    /* SECTION */
+    .divider{position:relative;z-index:1;border:none;border-top:1px solid var(--border);max-width:1200px;margin:0 auto}
+    .projects-section{position:relative;z-index:1;padding:6rem 3rem;max-width:1200px;margin:0 auto}
+    .section-head{display:flex;align-items:baseline;gap:1.25rem;margin-bottom:3rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+    .section-num{font-family:var(--mono);font-size:.68rem;color:var(--rust);letter-spacing:.18em;text-transform:uppercase}
+    .section-title{font-size:clamp(2rem,3.5vw,2.75rem);font-weight:800;letter-spacing:-.02em}
+
+    /* FEATURED CARD */
+    .featured-card{background:var(--card);border:1px solid var(--border);padding:2.5rem;margin-bottom:1.5px;position:relative;overflow:hidden;cursor:pointer;transition:background .2s}
+    .featured-card::after{content:'';position:absolute;bottom:0;left:0;height:3px;width:0%;background:var(--rust);transition:width .4s ease}
+    .featured-card:hover{background:#fff}
+    .featured-card:hover::after{width:100%}
+    .feat-badge{font-family:var(--mono);font-size:.65rem;color:var(--rust);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.75rem}
+    .feat-title{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-bottom:.75rem}
+    .feat-subtitle{font-size:.95rem;color:var(--steel);line-height:1.7;max-width:600px;margin-bottom:2rem}
+    .feat-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-bottom:1.75rem}
+    .feat-stat{background:var(--card);padding:1.25rem}
+    .feat-stat-val{font-size:1.35rem;font-weight:800;color:var(--rust);letter-spacing:-.02em;display:block}
+    .feat-stat-lbl{font-family:var(--mono);font-size:.6rem;color:var(--steel);text-transform:uppercase;letter-spacing:.08em;display:block;margin-top:.2rem}
+    .feat-body{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem}
+    .feat-col-title{font-family:var(--mono);font-size:.65rem;color:var(--rust);text-transform:uppercase;letter-spacing:.12em;margin-bottom:.6rem}
+    .feat-col-text{font-size:.87rem;color:var(--steel);line-height:1.7}
+    .tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.75rem}
+    .tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .65rem;border:1px solid var(--border);color:var(--steel);background:var(--bg)}
+
+    /* SUB GRID */
+    .sub-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--border)}
+    .sub-card{background:var(--card);padding:2rem;cursor:pointer;transition:background .2s;position:relative;overflow:hidden}
+    .sub-card::after{content:'';position:absolute;bottom:0;left:0;height:2px;width:0%;background:var(--rust);transition:width .3s}
+    .sub-card:hover{background:#fff}
+    .sub-card:hover::after{width:100%}
+    .sub-num{font-family:var(--mono);font-size:.63rem;color:var(--rust);letter-spacing:.15em;margin-bottom:1rem}
+    .sub-title{font-size:1.1rem;font-weight:700;margin-bottom:.65rem;letter-spacing:-.01em;line-height:1.3}
+    .sub-desc{font-size:.87rem;color:var(--steel);line-height:1.7;margin-bottom:1.25rem}
+
+    /* ABOUT */
+    .about-section{position:relative;z-index:1;background:var(--ink);color:var(--bg);padding:6rem 3rem}
+    .about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:5rem;align-items:center}
+    .about-section .section-num{color:var(--rust)}
+    .about-section .section-title{color:var(--bg);margin-bottom:1.5rem}
+    .about-text{font-size:.98rem;color:rgba(240,236,228,.72);line-height:1.8;margin-bottom:1.5rem}
+    .tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(240,236,228,.12)}
+    .tool-item{background:rgba(255,255,255,.03);padding:1.1rem 1.35rem}
+    .tool-name{font-weight:600;font-size:.92rem;margin-bottom:.15rem}
+    .tool-sub{font-family:var(--mono);font-size:.62rem;color:rgba(240,236,228,.38);text-transform:uppercase;letter-spacing:.07em}
+
+    /* CONTACT */
+    .contact-section{position:relative;z-index:1;padding:6rem 3rem;max-width:1200px;margin:0 auto;text-align:center}
+    .contact-section .section-num{display:block;margin-bottom:.75rem}
+    .contact-section .section-title{margin-bottom:1rem}
+    .contact-sub{color:var(--steel);font-size:.98rem;margin-bottom:2.75rem}
+    .contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+
+    /* FOOTER */
+    footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center}
+    footer p{font-family:var(--mono);font-size:.65rem;color:var(--steel);letter-spacing:.07em}
+
+    /* MODAL */
+    .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(24,20,14,.82);display:none;align-items:center;justify-content:center;padding:2rem}
+    .modal-overlay.open{display:flex}
+    .modal{background:var(--card);max-width:700px;width:100%;max-height:88vh;overflow-y:auto;border:1px solid var(--border);position:relative}
+    .modal-hdr{padding:2rem 2rem 1.5rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card);z-index:1}
+    .modal-close{position:absolute;top:1.2rem;right:1.2rem;background:none;border:1px solid var(--border);width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--ink);transition:all .2s}
+    .modal-close:hover{background:var(--ink);color:var(--bg)}
+    .modal-body{padding:2rem}
+    .modal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin:1.5rem 0}
+    .mstat{background:var(--card);padding:1.1rem;text-align:center}
+    .mstat-val{display:block;font-size:1.4rem;font-weight:800;color:var(--rust);letter-spacing:-.02em}
+    .mstat-lbl{display:block;font-family:var(--mono);font-size:.6rem;color:var(--steel);text-transform:uppercase;letter-spacing:.07em;margin-top:.2rem}
+    .mlabel{font-family:var(--mono);font-size:.65rem;color:var(--rust);text-transform:uppercase;letter-spacing:.14em;margin-bottom:.45rem;margin-top:1.5rem}
+    .mtext{font-size:.92rem;color:var(--steel);line-height:1.75}
+    .mnum{font-family:var(--mono);font-size:.62rem;color:var(--rust);letter-spacing:.14em;margin-bottom:.5rem}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    @media(max-width:900px){
+      nav{padding:1rem 1.5rem}.nav-links{display:none}
+      .hero{grid-template-columns:1fr;padding:5rem 1.5rem 3rem;min-height:auto;gap:2.5rem}
+      .feat-stats{grid-template-columns:repeat(2,1fr)}.feat-body{grid-template-columns:1fr}
+      .sub-grid{grid-template-columns:1fr}.about-inner{grid-template-columns:1fr;gap:2.5rem}
+      .projects-section,.about-section,.contact-section{padding:4rem 1.5rem}
+      footer{padding:1.5rem;flex-direction:column;gap:.5rem;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">// Ryan Robison · ME</span>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section>
+<div class="hero">
+  <div>
+    <p class="hero-tag">Mechanical Engineer · University of Delaware</p>
+    <h1>Ryan<br/><em>Robison</em></h1>
+    <p class="hero-desc">I design precision mechanical systems — from vacuum-compatible actuation hardware to full mechatronic assemblies. Focused on building things that work in the real world, under real constraints.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-fill">View Projects</a>
+      <a href="#contact" class="btn">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="spec-card">
+      <div class="spec-row"><span class="spec-label">Status</span><span class="spec-value"><span class="status-dot"></span>Available for Hire</span></div>
+      <div class="spec-row"><span class="spec-label">Degree</span><span class="spec-value">B.S. Mechanical Engineering</span></div>
+      <div class="spec-row"><span class="spec-label">University</span><span class="spec-value">University of Delaware</span></div>
+      <div class="spec-row"><span class="spec-label">Sponsor</span><span class="spec-value hi">ASML — Litho-Mask Division</span></div>
+      <div class="spec-row"><span class="spec-label">Best Result</span><span class="spec-value hi">0 / 200 failures @ 25 mm/s</span></div>
+      <div class="spec-row"><span class="spec-label">Focus</span><span class="spec-value">Vacuum Mechatronics · Actuation</span></div>
+      <div class="metrics-strip">
+        <div class="metric"><span class="metric-val">±0.025</span><span class="metric-lbl">mm Repeatability</span></div>
+        <div class="metric"><span class="metric-val">89 N</span><span class="metric-lbl">Load Capacity</span></div>
+        <div class="metric"><span class="metric-val">$3,713</span><span class="metric-lbl">of $4K Budget</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+
+<section id="projects">
+<div class="projects-section">
+  <div class="section-head reveal">
+    <span class="section-num">// 01</span>
+    <h2 class="section-title">Projects</h2>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="featured-card reveal" onclick="openModal('asml')">
+    <p class="feat-badge">Project 001 — Capstone / Senior Design · Sponsored by ASML</p>
+    <h3 class="feat-title">Litho-Mask EIP Cover Elevator System</h3>
+    <p class="feat-subtitle">Designed, manufactured, and tested a compact automated elevator for EIP covers inside ASML's vacuum lithography machines — all mechatronics housed in atmosphere, actuation extending into vacuum.</p>
+    <div class="feat-stats">
+      <div class="feat-stat"><span class="feat-stat-val">±0.025 mm</span><span class="feat-stat-lbl">Repeatability @ 25 mm/s</span></div>
+      <div class="feat-stat"><span class="feat-stat-val">0 / 200</span><span class="feat-stat-lbl">Failures at Best Speed</span></div>
+      <div class="feat-stat"><span class="feat-stat-val">89 N</span><span class="feat-stat-lbl">Load Cap. (req. ≥50 N)</span></div>
+      <div class="feat-stat"><span class="feat-stat-val">50 mm</span><span class="feat-stat-lbl">Range of Motion</span></div>
+    </div>
+    <div class="feat-body">
+      <div>
+        <p class="feat-col-title">Problem</p>
+        <p class="feat-col-text">Fixed legs inside ASML's vacuum chamber consumed critical volume. A retractable automated elevator was needed — 50 mm stroke, ±0.1 mm repeatability, ≥50 N load, fully automatic, vacuum-sealed, under $4,000.</p>
+      </div>
+      <div>
+        <p class="feat-col-title">My Approach</p>
+        <p class="feat-col-text">Pugh Matrix concept selection, then designed and machined the baseplate, crossbar (iterated 30×20mm → 60×70mm to cut deflection from 0.61mm to 0.15mm), CF flange caps, and bellow seal interfaces. Designed press-fit + shaft-key leg attachment.</p>
+      </div>
+      <div>
+        <p class="feat-col-title">Results</p>
+        <p class="feat-col-text">0/200 failures at 25 mm/s with 3.93σ margin. Vacuum seals held to −59.3 kPa. All performance constraints passed. Remaining gap: bellow alignment — identified clear fix path.</p>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag">SolidWorks</span><span class="tag">Vacuum Design</span><span class="tag">Ball Screw Actuation</span>
+      <span class="tag">Bellow Seals</span><span class="tag">CF Flanges</span><span class="tag">Arduino / C++</span>
+      <span class="tag">Linear Encoder</span><span class="tag">Machining</span><span class="tag">GD&T</span>
+      <span class="tag">Statistical Testing</span><span class="tag">ASML Sponsor</span>
+    </div>
+  </div>
+
+  <div class="sub-grid">
+    <div class="sub-card reveal" onclick="openModal('vacuum')">
+      <p class="sub-num">Project 002 — Vacuum Systems Engineering</p>
+      <h3 class="sub-title">CF Flange Cap Design & Virtual Leak Elimination</h3>
+      <p class="sub-desc">Designed custom CF flange caps from scratch using ASML O-ring guidelines. Added vent channel geometry to the rigid bar to eliminate trapped-air virtual leaks under vacuum.</p>
+      <div class="tags"><span class="tag">Vacuum Sealing</span><span class="tag">O-Ring Design</span><span class="tag">316L Stainless</span><span class="tag">Machining</span></div>
+    </div>
+    <div class="sub-card reveal" onclick="openModal('controls')">
+      <p class="sub-num">Project 003 — Mechatronics & Controls</p>
+      <h3 class="sub-title">Closed-Loop Position Control with Linear Encoder Feedback</h3>
+      <p class="sub-desc">Implemented Arduino closed-loop position control for a stepper + ball screw system. Diagnosed and fixed encoder drift by replacing in-house code with an optimized C++ library — achieving 0 failures over 200 cycles.</p>
+      <div class="tags"><span class="tag">Arduino Uno</span><span class="tag">C++</span><span class="tag">Stepper Motor</span><span class="tag">Linear Encoder</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="about">
+<div class="about-section">
+  <div class="about-inner">
+    <div>
+      <div class="section-head" style="border-color:rgba(240,236,228,.15);margin-bottom:1.5rem">
+        <span class="section-num">// 02</span>
+        <h2 class="section-title">About</h2>
+      </div>
+      <p class="about-text">I'm a mechanical engineering graduate from the University of Delaware. My senior capstone was sponsored by ASML — one of the world's most precision-critical companies — where I designed and built vacuum-compatible linear actuation hardware from the ground up.</p>
+      <p class="about-text">I'm comfortable taking a problem from whiteboard concept through SolidWorks modeling, machining, assembly, and statistical validation. I want to join a small team building physical systems where precision actually matters.</p>
+      <a href="[LINK TO YOUR RESUME PDF]" class="btn" style="border-color:rgba(240,236,228,.3);color:var(--bg)" target="_blank">Download Resume →</a>
+    </div>
+    <div>
+      <div class="tools-grid">
+        <div class="tool-item"><p class="tool-name">SolidWorks</p><p class="tool-sub">3D CAD · Assemblies · Drawings</p></div>
+        <div class="tool-item"><p class="tool-name">Machining</p><p class="tool-sub">Mill · Lathe · Arbor Press</p></div>
+        <div class="tool-item"><p class="tool-name">Vacuum Design</p><p class="tool-sub">Bellows · O-Rings · CF Flanges</p></div>
+        <div class="tool-item"><p class="tool-name">GD&T</p><p class="tool-sub">Tolerancing & Drawings</p></div>
+        <div class="tool-item"><p class="tool-name">Arduino / C++</p><p class="tool-sub">Motor Control · Sensor Feedback</p></div>
+        <div class="tool-item"><p class="tool-name">Rapid Prototyping</p><p class="tool-sub">3D Print · Laser Cut · Iteration</p></div>
+        <div class="tool-item"><p class="tool-name">Statistical Analysis</p><p class="tool-sub">Repeatability · Confidence Intervals</p></div>
+        <div class="tool-item"><p class="tool-name">Ball Screw Actuation</p><p class="tool-sub">Linear Motion · Precision Positioning</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="contact">
+<div class="contact-section">
+  <span class="section-num reveal">// 03</span>
+  <h2 class="section-title reveal">Let's Build<br/>Something Real.</h2>
+  <p class="contact-sub reveal">Open to entry-level roles in robotics, actuation, and precision mechanical systems — especially in the Northeast.</p>
+  <div class="contact-links reveal">
+    <a href="mailto:[your@email.com]" class="btn btn-fill">Email Me</a>
+    <a href="https://linkedin.com/in/[yourhandle]" class="btn" target="_blank">LinkedIn</a>
+    <a href="https://github.com/[yourhandle]" class="btn" target="_blank">GitHub</a>
+  </div>
+</div>
+</section>
+
+<footer>
+  <p>Ryan Robison — Mechanical Engineer · University of Delaware</p>
+  <p>Hosted on GitHub Pages</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeBg(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-hdr">
+      <p class="mnum" id="m-num"></p>
+      <h2 id="m-title" style="font-size:1.3rem;font-weight:800;letter-spacing:-.02em;padding-right:2.5rem;line-height:1.25"></h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="mstat"><span class="mstat-val" id="ms1v"></span><span class="mstat-lbl" id="ms1l"></span></div>
+        <div class="mstat"><span class="mstat-val" id="ms2v"></span><span class="mstat-lbl" id="ms2l"></span></div>
+        <div class="mstat"><span class="mstat-val" id="ms3v"></span><span class="mstat-lbl" id="ms3l"></span></div>
+      </div>
+      <p class="mlabel">Problem</p><p class="mtext" id="m-prob"></p>
+      <p class="mlabel">My Role & Approach</p><p class="mtext" id="m-role"></p>
+      <p class="mlabel">Outcome & Learnings</p><p class="mtext" id="m-out"></p>
+      <div class="tags" id="m-tags" style="margin-top:1.5rem"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const D = {
+  asml:{
+    num:"Project 001 — Senior Design Capstone · ASML",
+    title:"Litho-Mask EIP Cover Elevator System",
+    s:[{v:"±0.025mm",l:"Repeatability"},{v:"0/200",l:"Failures @ Best Speed"},{v:"89 N",l:"Load Capacity"}],
+    prob:"ASML's vacuum lithography machines had fixed support legs occupying critical space inside the vacuum chamber, limiting EIP cover storage. ASML needed a compact automated retractable elevator operating inside vacuum with all electronics in atmosphere — ±0.1mm repeatability, ≥50N load capacity, fully automatic, $4,000 budget.",
+    role:"Co-led all mechanical design and manufacturing. Ran a 3-concept Pugh Matrix evaluation, selected ball screw + servo motor design. Designed and machined the aluminum baseplate (all blind-threaded holes for vacuum compatibility), iterated the crossbar from 30×20mm to 60×70mm reducing deflection from 0.61mm to 0.15mm, designed CF flange caps using ASML O-ring guidelines, and bellow seal interfaces. Designed press-fit + shaft-key leg attachment. Led vacuum testing.",
+    out:"FUMO 2 achieved 0/200 failures at 25mm/s with a 3.93σ margin. Vacuum seals held to −59.3 kPa. All constraints passed: fully automatic, 89N load, speed under 1 second, standalone electronics, $3,713 of $4,000 budget. Key learning: crossbar stiffness determines system precision — oversize structural members early, not after.",
+    tags:["SolidWorks","Vacuum Design","Ball Screw","Bellow Seals","CF Flanges","Machining","GD&T","Arduino","C++","Linear Encoder","Statistical Testing","ASML"]
+  },
+  vacuum:{
+    num:"Project 002 — Vacuum Systems Engineering",
+    title:"CF Flange Cap Design & Virtual Leak Elimination",
+    s:[{v:"−59.3kPa",l:"Max Vacuum Held"},{v:"316L SS",l:"Bellow Material"},{v:"10,000",l:"Bellow Cycle Life"}],
+    prob:"The vacuum interface required custom sealing components that didn't exist off-the-shelf. Additionally, enclosed volumes in the rigid bar structure were creating virtual leaks — trapped air pockets that outgassed slowly under vacuum, preventing the system from reaching target pressure.",
+    role:"Designed CF flange caps in SolidWorks using Kurt J. Lesker geometry as a starting point, modified to ASML's proprietary O-ring guidelines. Specified 316L stainless edge-welded bellow seals (MW Components, 58.67mm stroke, 10,000 cycle life). Added vent channel geometry ('rivers') to the rigid bar — through-paths allowing trapped air volumes to equalize with the main chamber.",
+    out:"Seals held to −59.3 kPa before leaking — confirmed failure was at the bellow alignment interface, not the flange cap design. Key learning: bellow alignment tolerances are as critical as seal geometry. Fix path: aluminum gaskets and precision realignment fixtures.",
+    tags:["Vacuum Sealing","O-Ring Design","CF Flanges","316L Stainless","SolidWorks","Machining","Virtual Leak Prevention"]
+  },
+  controls:{
+    num:"Project 003 — Mechatronics & Controls",
+    title:"Closed-Loop Position Control with Linear Encoder Feedback",
+    s:[{v:"0.005mm",l:"Encoder Resolution"},{v:"±0.03mm",l:"Ball Screw Precision"},{v:"200",l:"Validated Cycles"}],
+    prob:"The ball screw required closed-loop feedback control to hit ±0.1mm repeatability across 100+ cycles under 20 lb load. An initial Raspberry Pi Pico + MicroPython implementation failed to read the quadrature encoder reliably, producing accumulating position drift of up to 0.5mm over 100 cycles.",
+    role:"Switched platform to Arduino Uno with a dedicated stepper motor driver. Implemented move-measure-correct logic: command target position, read Phidgets ENC4111_0 linear encoder (0.005mm res.), compute error, issue correction move if outside tolerance. Diagnosed drift as interrupt latency and replaced in-house code with an optimized open-source C++ quadrature decoder library. Integrated hardware E-stop and door limit switch upstream of the power supply.",
+    out:"0/200 failures at 25mm/s with ±0.025mm repeatability and 3.93σ margin. At 50mm/s: 4/200 failures at 2.45σ — still within tolerance but identified as the operational speed limit. Key learning: software timing is mechanically equivalent to hardware tolerancing in closed-loop systems.",
+    tags:["Arduino Uno","C++","Stepper Motor","Closed-Loop Control","Linear Encoder","Quadrature Decoding","E-Stop Safety","Phidgets"]
+  }
+};
+
+function openModal(id){
+  const d=D[id];
+  document.getElementById('m-num').textContent=d.num;
+  document.getElementById('m-title').textContent=d.title;
+  d.s.forEach((s,i)=>{document.getElementById(`ms${i+1}v`).textContent=s.v;document.getElementById(`ms${i+1}l`).textContent=s.l;});
+  document.getElementById('m-prob').textContent=d.prob;
+  document.getElementById('m-role').textContent=d.role;
+  document.getElementById('m-out').textContent=d.out;
+  document.getElementById('m-tags').innerHTML=d.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');document.body.style.overflow='';}
+function closeBg(e){if(e.target===document.getElementById('modal-overlay'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*70);});},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
